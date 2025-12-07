@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>İletişim - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="tool-page-container" style="margin-top: 60px;">
+        <div class="tool-box">
+            <h1 style="text-align: center;">Bize Ulaşın</h1>
+            <p style="text-align: center; margin-bottom: 40px;">Proje, işbirliği veya destek için aşağıdaki kanalları kullanabilirsiniz.</p>
+            
+            <!-- FORM -->
+           <!-- FORM (AJAX İLE GÜNCELLENDİ) -->
+            <form onsubmit="submitContactForm(event)" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px;">
+                <div class="form-grid">
+                    <input type="text" id="contactName" placeholder="Adınız Soyadınız" required>
+                    <input type="email" id="contactEmail" placeholder="E-posta Adresiniz" required>
+                </div>
+                <textarea id="contactMessage" rows="5" placeholder="Mesajınız..." required></textarea>
+                
+                <button type="submit" class="btn-main" style="width: 100%;">Mesajı Gönder</button>
+                
+                <!-- Başarı Mesajı Alanı -->
+                <div id="contactSuccessMsg" style="display: none; color: #10b981; font-weight: bold; text-align: center; margin-top: 10px; padding: 10px; background: #ecfdf5; border-radius: 10px;">
+                    ✅ Mesajınız başarıyla gönderildi! En kısa sürede döneceğiz.
+                </div>
+            </form>
+
+            <!-- İLETİŞİM KARTLARI -->
+            <div class="contact-grid">
+                <!-- Email Card -->
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4 style="margin: 0; color: #0f172a;">E-Posta</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #64748b;">info@ironai.com</p>
+                    </div>
+                </div>
+                <!-- Instagram Card -->
+                <a href="#" class="contact-card" style="text-decoration: none;">
+                    <div class="contact-icon" style="background: #E1306C;"><i class="fab fa-instagram"></i></div>
+                    <div>
+                        <h4 style="margin: 0; color: #0f172a;">Instagram</h4>
+                        <p style="margin: 0; font-size: 0.9rem; color: #64748b;">@ironai_fitness</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

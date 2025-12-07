@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>IRON AI - Ana Sayfa</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR PARTIAL -->
+    <%- include('partials/navbar') %>
+
+    <!-- HERO -->
+    <!-- HERO SLIDER SECTION -->
+    <div class="hero-slider-container">
+        
+        <!-- SLIDE 1: GENEL TANITIM -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470');">
+            <div class="hero-overlay"></div> <!-- Karartma/Şeffaflık katmanı -->
+            <div class="hero-content">
+                <h1>GELECEĞİN <br> <span>FİTNESS KOÇU</span></h1>
+                <p>Yapay zeka ile genetik potansiyelini keşfet.</p>
+                <button class="btn-main" onclick="document.getElementById('ai-tools').scrollIntoView()">Sistemi Keşfet</button>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ÖZEL ÖLÇÜMLER -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>ÖZEL <br> <span>ÖLÇÜMLER</span></h1>
+                <p>Kilonu, yağ oranını ve metabolizmanı sıfır hata ile analiz et.</p>
+                <a href="/araclar/vucut-analizi" class="btn-main">Analiz Yap</a>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: BİREBİR DERSLER -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=1469');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>BİREBİR <br> <span>DERSLER</span></h1>
+                <p>Sadece sana özel programlar ve uzaktan eğitim desteği.</p>
+                <a href="#packages" class="btn-main">Paketleri İncele</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AI SLIDER (ORTALANMIŞ) -->
+    <section id="ai-tools" class="ai-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">AI <span>Araçları</span></h2>
+        
+        <div class="carousel-container">
+            <div class="carousel" id="aiCarousel" style="gap: 40px;">
+                <a href="/araclar/vucut-analizi" class="ai-card">
+                    <i class="fas fa-dna card-icon"></i>
+                    <h3>Vücut Analizi</h3>
+                    <p>Metabolizma hızını ve hedeflerini analiz et.</p>
+                    <span class="read-more">Analiz Et <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="/araclar/yemek-analizi" class="ai-card">
+                    <i class="fas fa-camera card-icon"></i>
+                    <h3>Kalori Görüşü</h3>
+                    <p>Fotoğraf çek, yapay zeka kaloriyi saysın.</p>
+                    <span class="read-more">Tara <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a href="/araclar/antrenman-revize" class="ai-card">
+                    <i class="fas fa-dumbbell card-icon"></i>
+                    <h3>Akıllı Revize</h3>
+                    <p>O günkü durumuna göre programını değiştir.</p>
+                    <span class="read-more">Düzenle <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAKETLER (3'lü Dikey Yapı) -->
+    <section id="packages" class="pricing">
+        <h2 class="section-title" style="text-align:center; margin-bottom: 50px;">Eğitim <span>Planları</span></h2>
+        <div class="pricing-grid">
+            <!-- Paket 1 -->
+            <div class="price-card">
+                <div>
+                    <h3>Başlangıç</h3>
+                    <div class="price">1.500₺<span>/ay</span></div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Statik Antrenman Programı</li>
+                        <li><i class="fas fa-check"></i> Temel Beslenme Rehberi</li>
+                        <li><i class="fas fa-check"></i> Aylık Form Kontrolü</li>
+                        <li><i class="fas fa-times" style="color:#ccc;"></i> AI Araçları Yok</li>
+                    </ul>
+                </div>
+                <button class="btn-main" style="background:transparent; border:2px solid var(--primary); color:var(--primary); margin-top:20px; width:100%;">İncele</button>
+            </div>
+            
+            <!-- Paket 2 (Featured) -->
+            <div class="price-card featured">
+                <div>
+                    <div style="background:var(--primary); color:white; display:inline-block; padding:5px 10px; border-radius:10px; font-size:0.8rem; font-weight:bold; margin-bottom:10px;">ÖNERİLEN</div>
+                    <h3>AI PRO</h3>
+                    <div class="price">2.500₺<span>/ay</span></div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> <b>Sınırsız AI Araçları Erişimi</b></li>
+                        <li><i class="fas fa-check"></i> Anlık Program Revizesi</li>
+                        <li><i class="fas fa-check"></i> Fotoğraflı Yemek Takibi</li>
+                        <li><i class="fas fa-check"></i> WhatsApp Desteği</li>
+                    </ul>
+                </div>
+                <button class="btn-main" style="margin-top:20px; width:100%;">Hemen Başla</button>
+            </div>
+
+            <!-- Paket 3 -->
+            <div class="price-card">
+                <div>
+                    <h3>Elit Koçluk</h3>
+                    <div class="price">5.000₺<span>/ay</span></div>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Birebir Koçluk (Zoom)</li>
+                        <li><i class="fas fa-check"></i> Yarışma Hazırlığı</li>
+                        <li><i class="fas fa-check"></i> Supplement Planlaması</li>
+                        <li><i class="fas fa-check"></i> Tüm AI Özellikleri</li>
+                    </ul>
+                </div>
+                <button class="btn-main" style="background:transparent; border:2px solid var(--primary); color:var(--primary); margin-top:20px; width:100%;">İncele</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER PARTIAL -->
+    <%- include('partials/footer') %>
+
+    <!-- CHATBOT -->
+    <%- include('partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

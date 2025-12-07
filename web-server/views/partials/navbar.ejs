@@ -1,0 +1,36 @@
+<nav class="main-navbar">
+    <div class="logo">IRON<span>AI</span></div>
+    
+    <div class="nav-menu">
+        <a href="/" class="nav-item"><i class="fas fa-home"></i> Ana Sayfa</a>
+        <a href="/blog" class="nav-item"><i class="fas fa-book-open"></i> Blog</a>
+        <a href="/hakkimda" class="nav-item"><i class="fas fa-users"></i> Hakkımda</a>
+        <a href="/iletisim" class="nav-item"><i class="fas fa-envelope"></i> İletişim</a>
+    </div>
+
+    <div class="nav-actions">
+        <!-- KREDİ GÖSTERGESİ -->
+        <div style="display:inline-block; margin-right: 15px; background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold;">
+            💎 <%= typeof credits !== 'undefined' ? credits : 0 %> Kredi
+        </div>
+
+        <!-- KULLANICI GİRİŞ DURUMU -->
+        <% if (typeof user !== 'undefined' && user) { %>
+            <!-- Kullanıcı Giriş Yapmışsa -->
+            <span style="color: #cbd5e1; margin-right: 15px; font-size: 0.9rem;">
+                Merhaba, <b><%= user.username %></b>
+            </span>
+            <a href="/logout" class="btn-login" style="background: #ef4444; color: white; text-decoration: none;">Çıkış</a>
+        <% } else { %>
+            <!-- Giriş Yapmamışsa -->
+            <a href="/login" class="btn-login" style="text-decoration: none;">Giriş Yap</a>
+        <% } %>
+    </div>
+</nav>
+
+<!-- Bu Script Çok Önemli: Krediyi Tarayıcıya Tanıtır -->
+<script>
+    // Tırnak içine alıp Number() fonksiyonuna sokuyoruz.
+    // Böylece hem editör hata vermez hem de sayı olarak işlem görür.
+    window.userCredits = Number('<%= typeof credits !== "undefined" ? credits : 0 %>');
+</script>

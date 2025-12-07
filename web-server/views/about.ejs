@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Hakkımda - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <!-- Header Resmi (Arka plan düzgün otursun diye center top yaptık) -->
+    <!-- Header Resmi (GÜNCELLENDİ) -->
+    <header class="hero" style="background-image: url('https://images.unsplash.com/photo-1540497661594-fb141fe6627e?q=80&w=1470&auto=format&fit=crop'); background-position: center;">
+        <h1>MİSYONUMUZ</h1>
+        <p>Veri odaklı, hatasız ve kişisel koçluk.</p>
+    </header>
+
+    <section style="padding: 80px 50px; background: white; max-width: 1200px; margin: 0 auto;">
+        
+        <!-- YENİ DÜZEN (Izgara Sistemi) -->
+        <!-- YENİ DÜZEN (Izgara Sistemi) -->
+        <div class="about-grid">
+            <!-- Sol: Yazı -->
+            <div>
+                <h2 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 20px;">Neden Biz?</h2>
+                <p style="line-height: 1.8; color: #64748b; margin-bottom: 20px; font-size: 1.1rem;">
+                    Geleneksel PT sistemlerinde antrenörünüz uyur, tatile çıkar veya o an meşgul olur. Ancak <strong>IRON AI</strong> 7/24 uyanıktır. Sizin metabolizmanızı bir insanın hesaplayabileceğinden çok daha hassas analiz eder.
+                </p>
+                <p style="line-height: 1.8; color: #64748b; margin-bottom: 30px;">
+                    Amacımız sadece size antrenman yazdırmak değil; vücudunuzun biyolojik şifrelerini çözerek en kısa yoldan hedefe gitmenizi sağlamaktır.
+                </p>
+
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); font-size:1.2rem;"></i> 
+                        <span>Sıfır hata payı ile makro hesabı.</span>
+                    </li>
+                    <li style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); font-size:1.2rem;"></i> 
+                        <span>Anlık duygu durum ve stres analizi.</span>
+                    </li>
+                    <li style="display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); font-size:1.2rem;"></i> 
+                        <span>Sürekli öğrenen GPT-4 algoritması.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Sağ: YENİ RESİM (Dikey Format) -->
+            <div>
+                <!-- Bu resim dikey olduğu için yazıların yanına tam oturur -->
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop" class="about-img-full" alt="Fitness Coach">
+            </div>
+        </div>
+
+        <!-- İstatistikler -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-around; background: #0f172a; color: white; padding: 50px; border-radius: 20px; text-align: center; gap: 30px;">
+            <div>
+                <h3 style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;">10k+</h3>
+                <p style="opacity: 0.8;">Mutlu Üye</p>
+            </div>
+            <div>
+                <h3 style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;">500k+</h3>
+                <p style="opacity: 0.8;">Analiz Edilen Yemek</p>
+            </div>
+            <div>
+                <h3 style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;">%98</h3>
+                <p style="opacity: 0.8;">Hedef Başarısı</p>
+            </div>
+        </div>
+
+    </section>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

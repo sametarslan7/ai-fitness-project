@@ -1,0 +1,608 @@
+/* --- CLEAN & LIGHT FITNESS UI --- */
+:root {
+    --primary: #10b981; /* Canlı, Doğal Yeşil */
+    --secondary: #1e293b; /* Koyu Lacivert (Yazılar için) */
+    --bg-body: #f3f4f6; /* Çok açık gri (Göz yormaz) */
+    --bg-white: #ffffff;
+    --text-dark: #111827;
+    --text-gray: #6b7280;
+    --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1); /* Yumuşak Gölge */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+body { background-color: var(--bg-body); color: var(--text-dark); overflow-x: hidden; }
+
+/* NAVBAR */
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 50px; background: rgba(255, 255, 255, 0.9);
+    position: fixed; width: 100%; top: 0; z-index: 1000; backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.logo { font-size: 1.8rem; font-weight: 800; color: var(--secondary); letter-spacing: -1px; }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 40px; }
+.nav-links a { color: var(--secondary); font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
+.nav-links a:hover { color: var(--primary); }
+
+/* HERO SECTION (Aydınlık) */
+/* --- HERO SLIDER (YENİ) --- */
+.hero-slider-container {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Tam ekran yükseklik */
+    overflow: hidden;
+    background-color: #0f172a; /* Resim yüklenmezse arka plan */
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0; /* Başlangıçta gizli */
+    transition: opacity 1.5s ease-in-out; /* 1.5 saniyede yumuşak geçiş */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Aktif olan slayt görünür olur */
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* Şeffaflık / Karartma Katmanı */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Resmin üzerine %50 siyah perde */
+    z-index: 1;
+}
+
+/* Yazı İçeriği */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Perdenin üstünde dursun */
+    color: white;
+    padding: 20px;
+    animation: slideUp 1s ease-out; /* Yazı aşağıdan yukarı kaysın */
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.hero-content h1 span {
+    color: var(--primary); /* Neon Yeşil */
+    -webkit-text-stroke: 1px var(--primary); /* Yazı kenarlığı */
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    color: #e2e8f0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Yazı Animasyonu */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobil Uyum */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .hero-content p { font-size: 1rem; }
+}
+.btn-main {
+    background: var(--primary); color: white; padding: 15px 50px; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; border: none; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+.btn-main:hover { transform: translateY(-3px); background: #059669; }
+
+/* AI SLIDER (Kartlar) */
+.ai-section { padding: 100px 50px; position: relative; }
+.section-title { font-size: 2.5rem; font-weight: 700; color: var(--secondary); }
+.carousel-container { position: relative; margin-top: 40px; }
+.carousel {
+    display: flex; gap: 30px; overflow-x: auto; padding: 20px 10px;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+.ai-card {
+    min-width: 350px; height: 400px; background: var(--bg-white); border-radius: 20px;
+    padding: 30px; box-shadow: var(--shadow); transition: 0.3s;
+    display: flex; flex-direction: column; justify-content: center;
+    border: 1px solid #e5e7eb; cursor: pointer; scroll-snap-align: start;
+}
+.ai-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.card-icon { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+.ai-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--secondary); }
+.ai-card p { color: var(--text-gray); margin-bottom: 20px; line-height: 1.6; }
+.read-more { color: var(--primary); font-weight: bold; font-size: 0.9rem; }
+
+.arrow-btn {
+    background: white; color: var(--secondary); border: 1px solid #e5e7eb;
+    width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+    font-size: 1.2rem; transition: 0.3s; box-shadow: var(--shadow);
+}
+.arrow-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* PRICING */
+.pricing { padding: 100px 50px; background: #fff; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.price-card {
+    background: #f8f9fa; padding: 40px; border-radius: 20px; text-align: center;
+    transition: 0.3s; border: 1px solid transparent;
+}
+.price-card:hover { background: white; box-shadow: var(--shadow); transform: translateY(-5px); }
+.price-card.featured { background: white; border: 2px solid var(--primary); box-shadow: var(--shadow); position: relative; }
+.price { font-size: 3rem; font-weight: 700; margin: 20px 0; color: var(--secondary); }
+.price span { font-size: 1rem; color: var(--text-gray); font-weight: 400; }
+.features-list li { margin-bottom: 15px; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+.features-list li i { color: var(--primary); }
+
+/* BLOG */
+.blog { padding: 100px 50px; background: var(--bg-body); }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.blog-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; }
+.blog-card:hover { transform: translateY(-5px); }
+.blog-img { height: 200px; width: 100%; object-fit: cover; }
+.blog-content { padding: 25px; }
+.blog-card h3 { color: var(--secondary); margin: 10px 0; }
+
+/* CHAT BUTTON & WIDGET (DÜZELTİLDİ) */
+.chat-toggle-btn {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 65px; height: 65px; border-radius: 50%;
+    background: var(--secondary); color: white;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.8rem; cursor: pointer; box-shadow: 0 10px 25px rgba(30, 41, 59, 0.4);
+    z-index: 2001; transition: 0.3s;
+}
+.chat-toggle-btn:hover { transform: scale(1.1); background: var(--primary); }
+
+.chat-widget {
+    position: fixed; bottom: 110px; right: 30px; width: 350px;
+    background: white; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; z-index: 2000; overflow: hidden;
+    /* Animasyon için varsayılan değerler */
+    visibility: hidden; opacity: 0; transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.chat-widget.active { visibility: visible; opacity: 1; transform: translateY(0); }
+
+.chat-header { background: var(--secondary); color: white; padding: 20px; display: flex; align-items: center; gap: 15px; }
+.chat-body { height: 350px; padding: 20px; overflow-y: auto; background: #f9fafb; display: flex; flex-direction: column; gap: 10px; }
+.chat-input { padding: 15px; border-top: 1px solid #e5e7eb; display: flex; background: white; gap: 10px; }
+.chat-input input { flex: 1; padding: 10px; background: #f3f4f6; border: none; border-radius: 10px; outline: none; color: #333; }
+.chat-input button {
+    background: var(--primary); border: none; width: 40px; height: 40px; border-radius: 10px;
+    color: white; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.chat-input button:hover { background: #059669; }
+
+.msg { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; line-height: 1.4; }
+.msg.ai { background: #e5e7eb; color: #1f2937; align-self: flex-start; border-bottom-left-radius: 2px; }
+.msg.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+/* MODALS */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+.modal-content { background: white; padding: 40px; border-radius: 20px; width: 500px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); position: relative; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 15px; background: #f3f4f6; border: 1px solid #e5e7eb; color: #333; border-radius: 10px; margin-bottom: 15px; outline: none; }
+.close-btn { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #9ca3af; }
+
+
+/* --- YENİ SAYFA STİLLERİ --- */
+
+/* Tool Sayfaları için Kutu */
+.tool-page-container {
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: #f3f4f6; padding: 120px 20px 50px 20px;
+}
+
+.tool-box {
+    background: white; width: 800px; max-width: 100%;
+    padding: 50px; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.tool-box h1 { color: var(--secondary); margin-bottom: 10px; }
+.tool-box p { color: var(--text-gray); margin-bottom: 30px; }
+
+/* Form Düzeni */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+.tool-box input, .tool-box select, .tool-box textarea {
+    width: 100%; padding: 15px; border: 1px solid #e5e7eb;
+    border-radius: 10px; background: #f9fafb; font-size: 1rem;
+    outline: none; transition: 0.3s;
+}
+.tool-box input:focus, .tool-box textarea:focus { border-color: var(--primary); background: white; }
+
+/* AI Sonuç Kutusu */
+.ai-result-box {
+    margin-top: 30px; padding: 25px;
+    background: #ecfdf5; border: 1px solid #a7f3d0;
+    border-radius: 15px; color: #064e3b;
+    white-space: pre-wrap; line-height: 1.6;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* --- YENİ NAVBAR & MENÜ --- */
+nav.main-navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 50px; 
+    background: #0f172a; /* Çok koyu lacivert/siyah */
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.nav-menu { display: flex; gap: 10px; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 50px; }
+.nav-item {
+    color: #cbd5e1; padding: 10px 20px; border-radius: 30px; 
+    font-size: 0.9rem; font-weight: 500; transition: 0.3s; display: flex; align-items: center; gap: 8px;
+}
+.nav-item:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+.btn-login {
+    background: white; color: #0f172a; padding: 10px 25px; border-radius: 30px;
+    font-weight: bold; font-size: 0.9rem; transition: 0.3s;
+}
+.btn-login:hover { background: var(--primary); color: white; }
+
+/* --- FOOTER TASARIMI --- */
+.site-footer { background: #0f172a; color: #94a3b8; padding: 60px 50px 20px 50px; margin-top: auto; }
+.footer-container { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; }
+.footer-col h3 { font-size: 2rem; color: white; margin-bottom: 20px; }
+.footer-col h3 span { color: var(--primary); }
+.footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-col ul li {
+    margin-bottom: 12px; /* Satır aralarını açalım */
+}
+.footer-col ul li a {
+    text-decoration: none; /* Alt çizgiyi kaldır */
+    color: #94a3b8; /* Mat Gri renk (Sakin duruş) */
+    font-size: 0.95rem;
+    font-weight: 500;
+    
+    display: inline-flex; /* Hizalama için */
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Çok yumuşak geçiş */
+}
+
+
+/* --- FOOTER LİNKLERİ (PREMIUM TASARIM) --- */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px; /* Satır aralarını açalım */
+}
+
+.footer-col ul li a {
+    text-decoration: none; /* Alt çizgiyi kaldır */
+    color: #94a3b8; /* Mat Gri renk (Sakin duruş) */
+    font-size: 0.95rem;
+    font-weight: 500;
+    
+    display: inline-flex; /* Hizalama için */
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Çok yumuşak geçiş */
+}
+
+/* Hover (Üzerine Gelince) Efekti */
+.footer-col ul li a:hover {
+    color: var(--primary); /* Neon Yeşile dön */
+    padding-left: 10px; /* Sağa doğru kaydır */
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); /* Hafif neon parlaması ekle */
+}
+
+.footer-col ul li a::before {
+    content: '›'; /* Ok işareti */
+    color: var(--primary);
+    font-size: 1.5rem;
+    line-height: 0;
+    margin-right: 5px;
+    
+    /* Başlangıçta gizli ve solda olsun */
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    width: 0; /* Yer kaplamasın */
+}
+.footer-col ul li a:hover::before {
+    opacity: 1;
+    width: 15px; /* Yer aç */
+    transform: translateX(0);
+}
+.social-links { display: flex; gap: 15px; }
+.social-links a { font-size: 1.5rem; color: white; transition: 0.3s; }
+.social-links a:hover { color: var(--primary); transform: scale(1.2); }
+.footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #1e293b; font-size: 0.9rem; }
+
+/* --- BLOG SIDEBAR DÜZENİ --- */
+.blog-layout {
+    display: grid; grid-template-columns: 2.5fr 1fr; gap: 40px;
+    max-width: 1200px; margin: 0 auto; padding: 50px 20px;
+}
+.sidebar-widget { background: white; padding: 25px; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 30px; border: 1px solid #e2e8f0; }
+.sidebar-widget h3 { margin-bottom: 20px; color: #0f172a; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; }
+.sidebar-link { display: block; padding: 10px 0; border-bottom: 1px solid #eee; color: #64748b; font-weight: 500; }
+.sidebar-link:hover { color: var(--primary); padding-left: 5px; }
+
+/* --- AI HİZMETLERİ ORTALAMA --- */
+.carousel-container { display: flex; justify-content: center; padding-bottom: 20px; }
+.carousel { justify-content: center; } /* Kartları ortalar */
+
+/* --- YENİ PAKETLER DÜZENİ (3'lü Dikey) --- */
+.pricing { background: white; }
+.pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; max-width: 1100px; margin: 0 auto;
+}
+.price-card {
+    display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+    border: 1px solid #e2e8f0; padding: 40px 30px;
+}
+.price-card h3 { font-size: 1.8rem; color: #0f172a; }
+.features-list li { margin-bottom: 15px; font-size: 0.95rem; }
+
+/* --- İLETİŞİM KARTLARI --- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+.contact-card {
+    background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #e2e8f0;
+    display: flex; align-items: center; gap: 15px; transition: 0.3s;
+}
+.contact-card:hover { border-color: var(--primary); background: white; box-shadow: var(--shadow); }
+.contact-icon { width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; }
+
+/* --- BLOG RESİM DÜZENLEMESİ --- */
+.blog-card img {
+    width: 100%; /* Kapsayıcıyı doldur */
+    height: 220px; /* Sabit yükseklik */
+    object-fit: cover; /* Resmi sündürmeden kırp */
+    border-radius: 10px;
+}
+/* Ana sayfadaki blog listesi için özel ayar (eğer farklıysa) */
+.blog-layout .blog-card img {
+    width: 280px; /* Yan listede genişlik sabit */
+    height: 200px;
+    flex-shrink: 0; /* Küçülmesini engelle */
+}
+
+/* --- YENİ AI SAYFALARI DÜZENİ (GRID) --- */
+.tool-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Sol geniş, sağ biraz daha dar */
+    gap: 50px;
+    max-width: 1200px;
+    margin: 100px auto 50px auto; /* Navbar payı */
+    padding: 0 20px;
+    align-items: start;
+}
+
+/* Sağ taraftaki bilgi kutusu */
+.info-sidebar {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    position: sticky;
+    top: 100px; /* Sayfa kayarken takip etsin */
+}
+.info-sidebar h3 { color: #0f172a; margin-bottom: 15px; border-bottom: 2px solid var(--primary); display: inline-block; }
+.info-sidebar ul { list-style: none; }
+.info-sidebar li { margin-bottom: 12px; color: #64748b; font-size: 0.95rem; display: flex; gap: 10px; }
+.info-sidebar li i { color: var(--primary); margin-top: 5px; }
+
+@media (max-width: 900px) {
+    .tool-layout { grid-template-columns: 1fr; } /* Mobilde alt alta */
+    .info-sidebar { position: static; margin-top: 30px; }
+}
+
+/* --- BLOG DETAY SAYFASI --- */
+.blog-article-container {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 0 20px;
+}
+.blog-cover-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.article-meta { display: flex; gap: 20px; color: #64748b; margin-bottom: 20px; font-size: 0.9rem; }
+.article-content { line-height: 1.9; font-size: 1.1rem; color: #333; }
+.article-content h2 { margin-top: 30px; margin-bottom: 15px; color: #0f172a; }
+.article-content p { margin-bottom: 20px; }
+
+/* --- BLOG DETAY SAYFASI (YENİ DÜZEN) --- */
+.blog-detail-wrapper {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr; /* Sol geniş, sağ dar */
+    gap: 60px;
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+/* Sol Taraf (Makale) */
+.article-main {
+    padding:20px;
+    background: white;
+    /* Mobilde tam genişlik */
+}
+
+/* Sağ Taraf (Sidebar) */
+.article-sidebar {
+    position: sticky; /* Kaydırdıkça takip etsin */
+    top: 100px; /* Navbar'ın altında kalsın */
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Sidebar Kutucukları */
+.sidebar-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.sidebar-box h4 {
+    font-size: 1.1rem; color: #0f172a; margin-bottom: 15px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--primary);
+    display: inline-block;
+}
+
+/* Yazar Kartı */
+.author-card { text-align: center; }
+.author-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 3px solid var(--primary); }
+.author-name { font-weight: bold; color: #0f172a; display: block; }
+.author-role { color: #64748b; font-size: 0.85rem; }
+
+/* Küçük Blog Listesi (Sidebar İçin) */
+.mini-blog-item { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; text-decoration: none; }
+.mini-blog-item:last-child { margin-bottom: 0; }
+.mini-blog-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+.mini-blog-info h5 { font-size: 0.9rem; color: #333; transition: 0.2s; }
+.mini-blog-item:hover h5 { color: var(--primary); }
+.mini-blog-date { font-size: 0.75rem; color: #94a3b8; }
+
+/* Mobil Uyumluluk */
+@media (max-width: 900px) {
+    .blog-detail-wrapper { grid-template-columns: 1fr; }
+    .article-sidebar { position: static; } /* Mobilde sabitleme */
+}
+/* --- ALT SAYFA HERO DÜZELTMESİ (Blog, Hakkımda vb.) --- */
+/* --- İÇ SAYFA HEADER (HERO) DÜZELTMESİ --- */
+/* --- İÇ SAYFA HEADER (BLOG & HAKKIMDA İÇİN) --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 50vh; /* Ekranın yarısı kadar yükseklik */
+    
+    /* Navbar fixed olduğu için altından kurtarmak adına boşluk */
+    margin-top: 80px; 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    
+    /* Resim Ayarları */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #0f172a; /* Resim yüklenene kadar koyu zemin */
+}
+
+/* Resmin üzerine siyah perde (Yazı okunsun diye) */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* %60 Siyahlık */
+    z-index: 1;
+}
+
+/* Yazıları öne getirme */
+.hero h1, .hero p {
+    position: relative;
+    z-index: 2; /* Perdenin üstüne çıkar */
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.hero h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 10px; 
+    font-weight: 800; 
+}
+
+.hero h1 span { 
+    color: var(--primary); 
+}
+
+.hero p { 
+    font-size: 1.2rem; 
+    color: #e2e8f0; 
+    max-width: 700px; 
+}
+
+/* Mobil Uyum */
+@media (max-width: 768px) {
+    .hero { height: 40vh; margin-top: 70px; }
+    .hero h1 { font-size: 2rem; }
+}
+/* --- HAKKIMDA SAYFASI ÖZEL AYARLARI --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ekranı ikiye böl */
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.about-img-full {
+    width: 100%;
+    height: 450px; /* Sabit yükseklik veriyoruz ki yarım durmasın */
+    object-fit: cover; /* Resmi sündürmeden kutuya sığdır */
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.about-img-full:hover {
+    transform: scale(1.02);
+}
+
+/* Mobilde alt alta olsun */
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-img-full {
+        height: 300px; /* Mobilde biraz daha kısa olabilir */
+    }
+}

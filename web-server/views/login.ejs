@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Giriş Yap - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="tool-page-container">
+        <div class="tool-box" style="max-width: 500px; text-align: center;">
+            <h1 style="color: #0f172a;">Giriş Yap</h1>
+            <p>Hesabına gir ve antrenmanlarına devam et.</p>
+            
+            <% if (typeof error !== 'undefined') { %>
+                <div style="color: red; background: #fee2e2; padding: 10px; border-radius: 8px; margin-bottom: 20px;"><%= error %></div>
+            <% } %>
+
+            <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="email" name="email" placeholder="E-Posta Adresi" required>
+                <input type="password" name="password" placeholder="Şifre" required>
+                <button type="submit" class="btn-main" style="width: 100%;">Giriş Yap</button>
+            </form>
+
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                Hesabın yok mu? <a href="/register" style="color: var(--primary); font-weight: bold;">Kayıt Ol</a>
+            </p>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

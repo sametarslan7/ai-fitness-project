@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Blog - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <header class="hero" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470');">
+    <h1>SPOR BİLİMİ <br> <span>KÜTÜPHANESİ</span></h1>
+    <p>Bilimsel makaleler ve güncel fitness araştırmaları.</p>
+</header>
+
+    <div class="blog-layout">
+        <!-- SOL TARA (Yazılar) -->
+        <div class="blog-main">
+            <h2 style="margin-bottom: 30px; font-size: 1.8rem;">Son Eklenenler</h2>
+            <div class="blog-grid" style="grid-template-columns: 1fr;"> <!-- Tek sütun alt alta -->
+                <% blogs.forEach(blog => { %>
+                    <div class="blog-card" style="display: flex; gap: 20px; align-items: center;">
+                        <img src="<%= blog.img %>" style="width: 250px; height: 180px; object-fit: cover;">
+                        <div class="blog-content">
+                            <span class="blog-date"><i class="far fa-calendar-alt"></i> <%= blog.date %></span>
+                            <h3 style="font-size: 1.3rem;"><%= blog.title %></h3>
+                            <p style="font-size: 0.9rem;"><%= blog.content.substring(0, 120) %>...</p>
+                            <a href="/blog/<%= blog.id %>" class="read-more">Devamını Oku</a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF (Sidebar) -->
+        <aside class="blog-sidebar">
+            <!-- Widget 1: Araçlar -->
+            <div class="sidebar-widget">
+                <h3>Hızlı Araçlar</h3>
+                <a href="/araclar/vucut-analizi" class="sidebar-link"><i class="fas fa-dna"></i> Vücut Analizi Yap</a>
+                <a href="/araclar/yemek-analizi" class="sidebar-link"><i class="fas fa-camera"></i> Yemeğini Tara</a>
+                <a href="/araclar/antrenman-revize" class="sidebar-link"><i class="fas fa-dumbbell"></i> Program Düzenle</a>
+            </div>
+
+            <!-- Widget 2: Banner -->
+            <div class="sidebar-widget" style="background: #0f172a; color: white; text-align: center;">
+                <h3 style="color: white; border-color: var(--primary);">AI PRO</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">İlk ay %50 indirimle yapay zeka koçuna sahip ol.</p>
+                <button class="btn-main" style="width: 100%; font-size: 0.8rem;">Detaylı Bilgi</button>
+            </div>
+        </aside>
+    </div>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

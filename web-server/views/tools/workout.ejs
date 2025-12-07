@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Antrenman Revize - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="tool-layout">
+        <!-- SOL: ARAÇ -->
+        <div class="tool-box" style="width: 100%;">
+            <h1>💪 Adaptif Antrenman</h1>
+            <p>Hayat her zaman planlandığı gibi gitmez. Programını uyarla.</p>
+            
+            <input type="text" id="program" placeholder="Bugünkü Program (Örn: Göğüs ve Arka Kol)" style="margin-bottom:15px; width:100%;">
+            <textarea id="sorun" rows="4" placeholder="Sorun Nedir? (Örn: Sol omzumda batma var, press yapamıyorum. Veya sadece 20 dakikam var.)"></textarea>
+            
+            <button class="btn-main" onclick="submitWorkout()" style="width:100%; margin-top:20px;">Programı Revize Et</button>
+            <div id="resultWorkout" class="ai-result-box" style="display:none;"></div>
+        </div>
+
+        <!-- SAĞ: BİLGİ -->
+        <aside class="info-sidebar">
+            <h3>Dinamik Periodizasyon</h3>
+            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+                Antrenmanı atlamak yerine, o günkü koşullara uydurmak "süreklilik" sağlar.
+            </p>
+            <ul>
+                <li><i class="fas fa-check"></i> <b>Sakatlık Yönetimi:</b> Ağrısız alternatif hareketler.</li>
+                <li><i class="fas fa-check"></i> <b>Zaman Yönetimi:</b> Süperset ve Drop Set önerileri.</li>
+                <li><i class="fas fa-check"></i> <b>Ekipman Eksikliği:</b> Dambıl yoksa direnç bandı alternatifi.</li>
+            </ul>
+        </aside>
+    </div>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

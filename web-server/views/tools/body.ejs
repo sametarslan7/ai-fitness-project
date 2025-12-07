@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vücut Analizi - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="tool-layout">
+        <!-- SOL: ARAÇ KUTUSU -->
+        <div class="tool-box" style="width: 100%;">
+            <h1 style="font-size: 2rem;">🧬 Genetik Vücut Analizi</h1>
+            <p>Verilerini gir, metabolizmanı ve hedeflerini analiz edelim.</p>
+            
+            <div class="form-grid">
+                <input type="number" id="yas" placeholder="Yaşınız">
+                <input type="number" id="boy" placeholder="Boy (cm)">
+                <input type="number" id="kilo" placeholder="Kilo (kg)">
+                <select id="hedef">
+                    <option value="Kilo Vermek">Kilo Vermek (Yağ Yakımı)</option>
+                    <option value="Kas Yapmak">Kas Yapmak (Hipertrofi)</option>
+                    <option value="Fit Kalmak">Formu Korumak</option>
+                </select>
+            </div>
+            
+            <button class="btn-main" onclick="submitBodyAnalysis()" style="width:100%; margin-top:20px;">Analizi Başlat</button>
+            <div id="resultBody" class="ai-result-box" style="display:none;"></div>
+        </div>
+
+        <!-- SAĞ: BİLGİ KUTUSU (YENİ) -->
+        <aside class="info-sidebar">
+            <h3>Nasıl Çalışır?</h3>
+            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+                Harris-Benedict denklemi ve en güncel spor bilimi verilerini GPT-4 teknolojisiyle birleştiriyoruz.
+            </p>
+            <ul>
+                <li><i class="fas fa-check"></i> <b>BMR Hesabı:</b> Vücudunun dinlenirken yaktığı kalori.</li>
+                <li><i class="fas fa-check"></i> <b>Makro Dağılımı:</b> Hedefine göre Protein/Yağ/Karb oranı.</li>
+                <li><i class="fas fa-check"></i> <b>Su İhtiyacı:</b> Günde içmen gereken minimum miktar.</li>
+            </ul>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #f0fdf4; border-radius: 10px; border: 1px solid #bbf7d0;">
+                <strong style="color: var(--primary);">💡 İpucu:</strong>
+                <p style="font-size: 0.85rem; margin-top: 5px;">Sabah aç karnına ölçülen kilonuz en doğru sonucu verir.</p>
+            </div>
+        </aside>
+    </div>
+
+    <%- include('../partials/footer') %>
+    <%- include('../partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

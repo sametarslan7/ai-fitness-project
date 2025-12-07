@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title><%= blog.title %> - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="blog-detail-wrapper">
+        
+        <!-- SOL TARAF: MAKALE İÇERİĞİ -->
+        <main class="article-main">
+            <span style="color: var(--primary); font-weight: bold; font-size: 0.9rem;">SPOR BİLİMİ</span>
+            <h1 style="font-size: 2.5rem; color: #0f172a; margin: 10px 0 20px 0; line-height: 1.2;"><%= blog.title %></h1>
+            
+            <div class="article-meta">
+                <span><i class="far fa-calendar-alt"></i> <%= blog.date %></span>
+                <span><i class="far fa-clock"></i> 5 dk okuma</span>
+            </div>
+
+            <img src="<%= blog.img %>" class="blog-cover-img" style="margin-top: 20px;">
+
+            <div class="article-content">
+                <p class="lead" style="font-size: 1.2rem; color: #475569; margin-bottom: 30px;">
+                    <%= blog.content %>
+                </p>
+
+                <!-- Örnek Uzun İçerik (Dolu dursun diye) -->
+                <h3>Bilimsel Arka Plan</h3>
+                <p>Spor fizyolojisinde en sık yapılan hata, herkesin aynı antrenman programına aynı tepkiyi vereceğini düşünmektir. Oysa kas lifi tipiniz (Tip 1 vs Tip 2), toparlanma kapasiteniz ve insülin hassasiyetiniz tamamen genetiktir.</p>
+                
+                <p>Geleneksel yöntemlerde antrenörünüz size "deneme-yanılma" yoluyla yaklaşır. "Bu ay bunu deneyelim, olmazsa değiştiririz" der. Ancak <strong>IRON AI</strong>, deneme yanılma yapmaz. İlk günden itibaren verilerinize dayalı kesin sonuçlar sunar.</p>
+
+                <div style="background: #f8fafc; border-left: 4px solid var(--primary); padding: 20px; margin: 30px 0; font-style: italic; color: #334155;">
+                    "Verisiz bir antrenman programı, pusulasız okyanusa açılmaya benzer."
+                </div>
+
+                <h3>Sonuç ve Öneriler</h3>
+                <p>Bu makalede bahsettiğimiz prensipleri uygulamak için öncelikle kendi vücut tipinizi tanımanız gerekir. Sitemizdeki ücretsiz AI araçlarını kullanarak ilk adımı atabilirsiniz.</p>
+            </div>
+
+            <!-- Paylaşım Alanı -->
+            <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-weight: bold; color: #0f172a;">Bu yazıyı paylaş:</span>
+                <div class="social-links">
+                    <a href="#" style="color:#1da1f2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color:#1877f2"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color:#25d366"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </main>
+
+        <!-- SAĞ TARAF: SIDEBAR -->
+        <aside class="article-sidebar">
+            
+            <!-- Widget 1: Yazar Kartı -->
+            <div class="sidebar-box author-card">
+                <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200" class="author-img">
+                <span class="author-name">Iron Coach</span>
+                <span class="author-role">Head Trainer & AI</span>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px;">
+                    Bilimsel verilerle fitness dünyasını değiştiriyorum. Yapay zeka destekli koçluk sisteminin kurucusuyum.
+                </p>
+                <div style="margin-top: 15px; display: flex; justify-content: center; gap: 10px;">
+                    <a href="#" style="color: #0f172a;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: #0f172a;"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Widget 2: AI Promosyon (Call to Action) -->
+            <div class="sidebar-box" style="background: #0f172a; color: white; text-align: center;">
+                <h4 style="color: white; border-color: var(--primary);">ÜCRETSİZ ANALİZ</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 20px; opacity: 0.8;">
+                    Vücudunun şifrelerini çözmeye hazır mısın? Yapay zeka ile genetik potansiyelini hesapla.
+                </p>
+                <a href="/araclar/vucut-analizi" class="btn-main" style="display: block; width: 100%; text-decoration: none; font-size: 0.9rem;">Hemen Başla</a>
+            </div>
+
+            <!-- Widget 3: İlgili Yazılar -->
+            <div class="sidebar-box">
+                <h4>Diğer Yazılar</h4>
+                <div class="mini-blog-list">
+                    <% relatedBlogs.forEach(rb => { %>
+                        <a href="/blog/<%= rb.id %>" class="mini-blog-item">
+                            <img src="<%= rb.img %>" class="mini-blog-img">
+                            <div class="mini-blog-info">
+                                <h5><%= rb.title %></h5>
+                                <span class="mini-blog-date"><%= rb.date %></span>
+                            </div>
+                        </a>
+                    <% }) %>
+                    <% if(relatedBlogs.length === 0) { %>
+                        <p style="font-size:0.9rem; color:#888;">Başka yazı bulunamadı.</p>
+                    <% } %>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <%- include('partials/footer') %>
+    <%- include('partials/chatbot') %>
+    <script src="/script.js"></script>
+</body>
+</html>

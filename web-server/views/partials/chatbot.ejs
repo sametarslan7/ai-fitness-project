@@ -1,0 +1,19 @@
+<!-- CHAT TOGGLE BUTTON -->
+<div class="chat-toggle-btn" onclick="toggleChat()">
+    <i class="fas fa-comment"></i>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+        <div style="font-weight: bold;">🤖 Iron AI Asistan</div>
+        <i class="fas fa-times" style="cursor: pointer; margin-left: auto;" onclick="toggleChat()"></i>
+    </div>
+    <div class="chat-body" id="messages">
+        <div class="msg ai">Merhaba! Ben AI Koçun. Nasıl yardımcı olabilirim?</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Mesaj yaz..." onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>

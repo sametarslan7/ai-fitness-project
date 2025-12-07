@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Kayıt Ol - IRON AI</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <div class="tool-page-container">
+        <div class="tool-box" style="max-width: 500px; text-align: center;">
+            <h1 style="color: #0f172a;">Kayıt Ol</h1>
+            <p>Yapay zeka dünyasına katıl.</p>
+            
+            <% if (typeof error !== 'undefined') { %>
+                <div style="color: red; background: #fee2e2; padding: 10px; border-radius: 8px; margin-bottom: 20px;"><%= error %></div>
+            <% } %>
+
+            <form action="/register" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" name="username" placeholder="Adınız Soyadınız" required>
+                <input type="email" name="email" placeholder="E-Posta Adresi" required>
+                <input type="password" name="password" placeholder="Şifre" required>
+                <button type="submit" class="btn-main" style="width: 100%;">Kayıt Ol</button>
+            </form>
+
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                Zaten üye misin? <a href="/login" style="color: var(--primary); font-weight: bold;">Giriş Yap</a>
+            </p>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
