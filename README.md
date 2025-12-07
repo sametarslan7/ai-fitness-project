@@ -52,11 +52,13 @@ Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin.
 ```bash
 git clone https://github.com/sametarslan7/ai-fitness-project.git
 cd ai-fitness-project
+```
 
 ### 2. Web Sunucusu Kurulumu (Node.js)
 ```bash
 cd web-server
 npm install
+```
 
 ### 3. AI Sunucusu Kurulumu (Python)
 ```bash
@@ -67,6 +69,7 @@ python -m venv venv
 # Mac/Linux için: source venv/bin/activate
 
 pip install flask openai python-dotenv
+```
 
 ### 4. Çevre Değişkenleri (.env)
 Her iki klasör (web-server ve ai-server) içine .env dosyası oluşturun ve API anahtarlarınızı girin.
@@ -74,11 +77,12 @@ Her iki klasör (web-server ve ai-server) içine .env dosyası oluşturun ve API
 web-server/.env:
 ```env
 MONGO_URI=mongodb+srv://kullanici:sifre@cluster...
+```
 
 ai-server/.env:
 ```env
 OPENAI_API_KEY=sk-proj...
-
+```
 ### 5. Başlatma
 
 İki ayrı terminal açarak sunucuları başlatın.
@@ -86,12 +90,13 @@ Terminal 1 (AI Beyni):
 ```bash
 cd ai-server
 python app.py
+```
 
 Terminal 2 (Web Sitesi):
 ```bash
 cd web-server
 node server.js
-
+```
 Tarayıcınızda http://localhost:3000 adresine gidin. 🎉
 
 👨‍💻 Geliştirici
